@@ -5,6 +5,7 @@ import { LogOut, ShieldCheck, UserCog } from "lucide-react";
 import { useState } from "react";
 import { z } from "zod";
 
+import { AdminsAdmin } from "@/components/admin/Admins";
 import { AnnouncementsAdmin, EventsAdmin, SchedulesAdmin, WebsiteTextAdmin } from "@/components/admin/ContentEditors";
 import { ADMIN_DATA_KEY } from "@/components/admin/shared";
 import { MembershipAdmin, MessagesAdmin, VolunteerAdmin } from "@/components/admin/Submissions";
@@ -24,6 +25,7 @@ const TABS = [
   { id: "volunteers", label: "Volunteer applications" },
   { id: "messages", label: "Messages" },
   { id: "text", label: "Website text" },
+  { id: "admins", label: "Administrators" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
 
@@ -168,7 +170,7 @@ function SignedIn(props: { name: string; email: string | undefined; image: strin
             Your access could not be checked. Please reload the page or sign in again.
           </p>
         ) : status.data.isAdmin ? (
-          <Dashboard />
+          <Dashboard canManageAdmins={status.data.canManageAdmins} />
         ) : (
           <div role="alert" className="rounded-lg border border-gold bg-card p-6">
             <h2 className="text-2xl text-primary">This account is not an administrator</h2>
@@ -182,10 +184,11 @@ function SignedIn(props: { name: string; email: string | undefined; image: strin
   );
 }
 
-function Dashboard() {
+function Dashboard({ canManageAdmins }: { canManageAdmins: boolean }) {
   const search = Route.useSearch();
   const navigate = Route.useNavigate();
-  const tab: TabId = TABS.find((t) => t.id === search.tab)?.id ?? "announcements";
+  const tabs = TABS.filter((t) => t.id !== "admins" || canManageAdmins);
+  const tab: TabId = tabs.find((t) => t.id === search.tab)?.id ?? "announcements";
   const { data, isPending, isError } = useQuery({ queryKey: ADMIN_DATA_KEY, queryFn: useServerFn(getAdminData), retry: false });
 
   if (isPending) return <p className="text-muted-foreground">Loading…</p>;
@@ -205,7 +208,7 @@ function Dashboard() {
   return (
     <div>
       <div role="tablist" aria-label="Administration sections" className="flex flex-wrap gap-2 border-b border-border pb-4">
-        {TABS.map((t) => (
+        {tabs.map((t) => (
           <button
             key={t.id}
             role="tab"
@@ -232,6 +235,7 @@ function Dashboard() {
         {tab === "volunteers" && <VolunteerAdmin rows={data.volunteer} />}
         {tab === "messages" && <MessagesAdmin rows={data.contact} />}
         {tab === "text" && <WebsiteTextAdmin rows={data.content} />}
+        {tab === "admins" && <AdminsAdmin />}
       </div>
     </div>
   );

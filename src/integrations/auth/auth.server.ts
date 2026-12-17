@@ -12,6 +12,17 @@ export function getAuth(): AuthServer {
       setup: AUTH_SETUP,
       trustRequestOrigin: true,
       errorURL: "/admin",
+      hooks: {
+        session: {
+          create: {
+            // Turns an unused administrator invitation for this email into the administrator role.
+            before: async ({ user }) => {
+              const { claimAdminInvitation } = await import("@/lib/admins.server");
+              await claimAdminInvitation(user);
+            },
+          },
+        },
+      },
     });
   }
   return instance;

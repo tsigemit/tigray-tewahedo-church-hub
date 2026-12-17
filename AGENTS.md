@@ -36,4 +36,4 @@ use the editor.
 - All visitor-facing text goes through `useI18n().t()` with entries in all three dictionaries (en, ti, sv). The admin area is English only.
 - Event times are stored as wall-clock values in UTC and always formatted with `timeZone: "UTC"`. Why: avoids server/browser time-zone drift.
 - Visitor forms insert through server functions in `src/lib/forms.functions.ts` with the service-role client; the submission tables have no visitor access. Admin server functions each call `assertAdmin`.
-- Sign-up is off; administrators are rows in `user_roles`, granted only by migration. Event pictures live in the private `event-images` bucket and are stored as long-lived signed links.
+- Sign-up is off; administrators are rows in `user_roles`. New ones arrive only through an `admin_invitations` row claimed once by the sign-in hook, and only an admin whose row has `can_manage_admins` may invite or remove (server functions in `src/lib/admins.functions.ts`). Why: no account may promote itself, and a removed admin must stay removed. Event pictures live in the private `event-images` bucket and are stored as long-lived signed links.

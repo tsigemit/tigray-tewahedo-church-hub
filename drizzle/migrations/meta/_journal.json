@@ -15,6 +15,13 @@
       "when": 1797494249046,
       "tag": "0001_membership_date_of_birth",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1797494911426,
+      "tag": "0002_admin_invitations",
+      "breakpoints": true
     }
   ]
 }

@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 
+import { adminEmailSchema, canRemoveAdmin } from "@/lib/admins";
 import { resolveContent } from "@/lib/content";
 import { contactSchema, membershipSchema, volunteerSchema } from "@/lib/forms";
 
@@ -36,6 +37,19 @@ describe("volunteer application", () => {
 describe("contact message", () => {
   it("requires a message", () => {
     expect(contactSchema.safeParse({ name: "Test Person", email: "test@example.com", message: "" }).success).toBe(false);
+  });
+});
+
+describe("managing administrators", () => {
+  it("invites by a valid email address, matched without regard to capitals", () => {
+    expect(adminEmailSchema.parse({ email: " New.Admin@Example.com " })).toEqual({ email: "new.admin@example.com" });
+    expect(adminEmailSchema.safeParse({ email: "not-an-email" }).success).toBe(false);
+  });
+
+  it("never removes the main administrator or the person doing the removing", () => {
+    expect(canRemoveAdmin({ user_id: "main", can_manage_admins: true }, "other")).toBe(false);
+    expect(canRemoveAdmin({ user_id: "me", can_manage_admins: false }, "me")).toBe(false);
+    expect(canRemoveAdmin({ user_id: "invited", can_manage_admins: false }, "main")).toBe(true);
   });
 });
 

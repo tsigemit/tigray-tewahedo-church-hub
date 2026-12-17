@@ -4,6 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 
 import { assertAdmin, check, isAdmin } from "./admin.server";
+import { canManageAdmins } from "./admins.server";
 import { CONTENT_KEYS } from "./content";
 import { EVENT_CATEGORIES, SUBMISSION_STATUSES } from "./forms";
 
@@ -11,7 +12,10 @@ import { EVENT_CATEGORIES, SUBMISSION_STATUSES } from "./forms";
 
 export const getAdminStatus = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
-  .handler(async ({ context }) => ({ isAdmin: await isAdmin(context) }));
+  .handler(async ({ context }) => {
+    const admin = await isAdmin(context);
+    return { isAdmin: admin, canManageAdmins: admin && (await canManageAdmins(context)) };
+  });
 
 export const getAdminData = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
