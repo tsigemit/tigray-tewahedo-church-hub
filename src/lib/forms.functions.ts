@@ -25,7 +25,7 @@ export const submitMembership = createServerFn({ method: "POST" })
     if (website) return { ok: true };
     await tellOwner(
       "New membership application",
-      `Name: ${row.full_name}\nEmail: ${row.email}\nPhone: ${row.phone}\n\n${row.application}\n\nReview it in the website's administration area.`,
+      `Name: ${row.full_name}\nEmail: ${row.email}\nPhone: ${row.phone}\nDate of birth: ${row.date_of_birth}\n\n${row.application}\n\nReview it in the website's administration area.`,
       row.email,
       `membership-${id}`,
     );

@@ -4,10 +4,16 @@ import { resolveContent } from "@/lib/content";
 import { contactSchema, membershipSchema, volunteerSchema } from "@/lib/forms";
 
 describe("membership application", () => {
-  const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", application: "I would like to join the church." };
+  const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", date_of_birth: "1990-05-14", application: "I would like to join the church." };
 
   it("accepts full name, email, phone and application", () => {
     expect(membershipSchema.safeParse(valid).success).toBe(true);
+  });
+
+  it("requires a real date of birth that is not in the future", () => {
+    expect(membershipSchema.safeParse({ ...valid, date_of_birth: "" }).success).toBe(false);
+    expect(membershipSchema.safeParse({ ...valid, date_of_birth: "1990-02-31" }).success).toBe(false);
+    expect(membershipSchema.safeParse({ ...valid, date_of_birth: "2999-01-01" }).success).toBe(false);
   });
 
   it("requires a full name, a valid email and a phone number", () => {

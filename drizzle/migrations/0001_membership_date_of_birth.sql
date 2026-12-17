@@ -1,0 +1,1 @@
+ALTER TABLE public.membership_applications ADD COLUMN date_of_birth date;

@@ -20,6 +20,11 @@ function when(iso: string) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "medium", timeStyle: "short" }).format(new Date(iso));
 }
 
+function birthDate(value: string | null) {
+  if (!value) return "";
+  return new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
+}
+
 function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
@@ -113,6 +118,7 @@ export function MembershipAdmin({ rows }: { rows: AdminData["membership"] }) {
         <ReviewCard key={r.id} table="membership_applications" what="this application" id={r.id} title={r.full_name} createdAt={r.created_at} status={r.status} notes={r.admin_notes} options={APPLICATION_OPTIONS}>
           <Detail label="Email">{r.email}</Detail>
           <Detail label="Phone">{r.phone}</Detail>
+          <Detail label="Date of birth">{birthDate(r.date_of_birth)}</Detail>
           <div className="sm:col-span-2">
             <Detail label="Membership application">{r.application}</Detail>
           </div>

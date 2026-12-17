@@ -17,9 +17,19 @@ const email = z.string().trim().max(255).email();
 // "website" is a hidden trap field a person leaves empty.
 const trap = z.string().max(200).default("");
 
+// A real calendar date between 1900 and today, as YYYY-MM-DD.
+const dateOfBirth = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((v) => {
+    const d = new Date(`${v}T00:00:00Z`);
+    return !Number.isNaN(d.getTime()) && d.toISOString().slice(0, 10) === v && v >= "1900-01-01" && d.getTime() <= Date.now();
+  });
+
 export const membershipSchema = z.object({
   full_name: name,
   email,
+  date_of_birth: dateOfBirth,
   phone: z.string().trim().min(5).max(40),
   application: z.string().trim().min(10).max(3000),
   website: trap,

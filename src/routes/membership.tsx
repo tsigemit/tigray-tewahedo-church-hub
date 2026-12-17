@@ -24,7 +24,7 @@ export const Route = createFileRoute("/membership")({
   component: MembershipPage,
 });
 
-const empty = { full_name: "", email: "", phone: "", application: "", website: "" };
+const empty = { full_name: "", email: "", phone: "", date_of_birth: "", application: "", website: "" };
 
 function MembershipPage() {
   const { t } = useI18n();
@@ -48,6 +48,7 @@ function MembershipPage() {
         full_name: t("f_err_name"),
         email: t("f_err_email"),
         phone: t("f_err_phone"),
+        date_of_birth: t("f_err_dob"),
         application: t("f_err_text"),
       };
       const next: Record<string, string> = {};
@@ -81,6 +82,9 @@ function MembershipPage() {
             <div className="grid gap-5 sm:grid-cols-2">
               <Field label={t("f_email")} value={form.email} onChange={set("email")} error={errors["email"]} required type="email" autoComplete="email" />
               <Field label={t("f_phone")} value={form.phone} onChange={set("phone")} error={errors["phone"]} required type="tel" autoComplete="tel" maxLength={40} />
+            </div>
+            <div className="sm:max-w-xs">
+              <Field label={t("f_dob")} value={form.date_of_birth} onChange={set("date_of_birth")} error={errors["date_of_birth"]} required type="date" autoComplete="bday" />
             </div>
             <Field label={t("f_application")} hint={t("f_application_hint")} value={form.application} onChange={set("application")} error={errors["application"]} required long />
             <Trap value={form.website} onChange={set("website")} />

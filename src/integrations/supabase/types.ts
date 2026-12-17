@@ -130,6 +130,7 @@ export type Database = {
           admin_notes: string
           application: string
           created_at: string
+          date_of_birth: string | null
           email: string
           full_name: string
           id: string
@@ -142,6 +143,7 @@ export type Database = {
           admin_notes?: string
           application?: string
           created_at?: string
+          date_of_birth?: string | null
           email: string
           full_name: string
           id?: string
@@ -153,6 +155,7 @@ export type Database = {
           admin_notes?: string
           application?: string
           created_at?: string
+          date_of_birth?: string | null
           email?: string
           full_name?: string
           id?: string

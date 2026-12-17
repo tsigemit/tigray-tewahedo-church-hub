@@ -8,6 +8,13 @@
       "when": 1797428493276,
       "tag": "0000_church_site_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1797494249046,
+      "tag": "0001_membership_date_of_birth",
+      "breakpoints": true
     }
   ]
 }
