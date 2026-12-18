@@ -1,9 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, HandHeart, Mail, Users } from "lucide-react";
 
-import heroVideo from "@/assets/church-dawn-loop.mp4.asset.json";
-import heroPoster from "@/assets/church-dawn-poster.jpg.asset.json";
 import crossImage from "@/assets/processional-cross.jpg.asset.json";
+import heroImage from "@/assets/saint-george-icon.jpg.asset.json";
 import { EventCard } from "@/components/EventCard";
 import { ContentText, Section, SectionHeading } from "@/components/site";
 import { Button } from "@/components/ui/button";
@@ -46,29 +45,21 @@ function Index() {
   return (
     <>
       <section className="relative isolate overflow-hidden bg-burgundy-deep text-primary-foreground">
-        <img
-          src={heroPoster.url}
-          alt=""
-          fetchPriority="high"
-          width={1600}
-          height={900}
-          className="absolute inset-0 -z-20 size-full object-cover"
-        />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          poster={heroPoster.url}
-          aria-hidden="true"
-          className="absolute inset-0 -z-20 size-full object-cover motion-reduce:hidden"
-        >
-          <source src={heroVideo.url} type="video/mp4" />
-        </video>
-        <div
-          className="absolute inset-0 -z-10 bg-linear-to-r from-burgundy-deep/95 via-burgundy-deep/70 to-burgundy-deep/10 max-md:bg-burgundy-deep/70"
-          aria-hidden="true"
-        />
+        <div className="pattern-cross absolute inset-0 -z-30" aria-hidden="true" />
+        <div className="absolute inset-y-0 right-0 -z-20 w-full md:aspect-[488/626] md:w-auto">
+          <img
+            src={heroImage.url}
+            alt=""
+            fetchPriority="high"
+            width={488}
+            height={626}
+            className="size-full object-cover object-right"
+          />
+          <div
+            className="absolute inset-0 bg-burgundy-deep/70 md:bg-transparent md:bg-linear-to-r md:from-burgundy-deep md:via-burgundy-deep/25 md:to-transparent"
+            aria-hidden="true"
+          />
+        </div>
         <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 md:min-h-[40rem]">
           <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">{t("home_eyebrow")}</p>
           <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl md:text-6xl">{c("home_welcome_title").text}</h1>
