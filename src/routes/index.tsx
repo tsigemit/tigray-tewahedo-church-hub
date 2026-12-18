@@ -65,7 +65,7 @@ function Index() {
           className="absolute inset-0 -z-10 bg-burgundy-deep/75 md:bg-transparent md:bg-linear-to-r md:from-burgundy-deep/95 md:via-burgundy-deep/75 md:to-burgundy-deep/35"
           aria-hidden="true"
         />
-        <div className="mx-auto grid min-h-[34rem] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:min-h-[40rem] md:grid-cols-[minmax(0,1fr)_auto] md:py-14">
+        <div className="mx-auto grid min-h-[34rem] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:min-h-[40rem] md:max-w-none md:grid-cols-[minmax(0,1fr)_auto] md:py-14 md:pl-[max(1.5rem,calc((100vw_-_72rem)_/_2_+_1.5rem))]">
           <div>
             <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
               {t("home_eyebrow")}
@@ -96,7 +96,7 @@ function Index() {
             alt=""
             width={488}
             height={626}
-            className="mx-auto h-auto w-full max-w-xs rounded-lg border-4 border-gold shadow-soft md:max-w-none md:w-[24rem]"
+            className="mx-auto h-auto w-full max-w-xs rounded-lg border-4 border-gold shadow-soft md:w-[18rem] md:max-w-none lg:w-[24rem]"
           />
         </div>
       </section>
