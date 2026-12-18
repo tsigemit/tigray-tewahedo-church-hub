@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { ArrowRight, BookOpen, HandHeart, Mail, Users } from "lucide-react";
 
+import interiorImage from "@/assets/church-interior.jpg.asset.json";
 import crossImage from "@/assets/processional-cross.jpg.asset.json";
 import heroImage from "@/assets/saint-george-icon.jpg.asset.json";
 import { EventCard } from "@/components/EventCard";
@@ -17,12 +18,14 @@ export const Route = createFileRoute("/")({
       { title: "Tigray Orthodox Tewahdo Church – Welcome" },
       {
         name: "description",
-        content: "Welcome to Tigray Orthodox Tewahdo Church. Announcements, upcoming events, services and membership.",
+        content:
+          "Welcome to Tigray Orthodox Tewahdo Church. Announcements, upcoming events, services and membership.",
       },
       { property: "og:title", content: "Tigray Orthodox Tewahdo Church – Welcome" },
       {
         property: "og:description",
-        content: "Welcome to Tigray Orthodox Tewahdo Church. Announcements, upcoming events, services and membership.",
+        content:
+          "Welcome to Tigray Orthodox Tewahdo Church. Announcements, upcoming events, services and membership.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -38,46 +41,63 @@ function Index() {
   const quick = [
     { to: "/services", icon: BookOpen, title: t("nav_services"), text: t("home_quick_services") },
     { to: "/membership", icon: Users, title: t("nav_membership"), text: t("home_quick_member") },
-    { to: "/volunteer", icon: HandHeart, title: t("nav_volunteer"), text: t("home_quick_volunteer") },
+    {
+      to: "/volunteer",
+      icon: HandHeart,
+      title: t("nav_volunteer"),
+      text: t("home_quick_volunteer"),
+    },
     { to: "/contact", icon: Mail, title: t("nav_contact"), text: t("home_quick_contact") },
   ] as const;
 
   return (
     <>
       <section className="relative isolate overflow-hidden bg-burgundy-deep text-primary-foreground">
-        <div className="pattern-cross absolute inset-0 -z-30" aria-hidden="true" />
-        <div className="absolute inset-y-0 right-0 -z-20 w-full md:aspect-[488/626] md:w-auto">
+        <img
+          src={interiorImage.url}
+          alt=""
+          fetchPriority="high"
+          width={1517}
+          height={934}
+          className="absolute inset-0 -z-20 size-full object-cover"
+        />
+        <div
+          className="absolute inset-0 -z-10 bg-burgundy-deep/75 md:bg-transparent md:bg-linear-to-r md:from-burgundy-deep/95 md:via-burgundy-deep/75 md:to-burgundy-deep/35"
+          aria-hidden="true"
+        />
+        <div className="mx-auto grid min-h-[34rem] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:min-h-[40rem] md:grid-cols-[minmax(0,1fr)_auto] md:py-14">
+          <div>
+            <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+              {t("home_eyebrow")}
+            </p>
+            <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl md:text-6xl">
+              {c("home_welcome_title").text}
+            </h1>
+            <div className="mt-6 h-px w-28 bg-gold" aria-hidden="true" />
+            <p className="mt-6 max-w-xl text-lg text-primary-foreground/90 sm:text-xl">
+              {c("home_welcome_text").text}
+            </p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Button asChild size="lg" className="bg-gold text-accent-foreground hover:bg-gold/90">
+                <Link to="/services">{t("home_cta_services")}</Link>
+              </Button>
+              <Button
+                asChild
+                size="lg"
+                variant="outline"
+                className="border-primary-foreground/60 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+              >
+                <Link to="/membership">{t("home_cta_member")}</Link>
+              </Button>
+            </div>
+          </div>
           <img
             src={heroImage.url}
             alt=""
-            fetchPriority="high"
             width={488}
             height={626}
-            className="size-full object-cover object-right"
+            className="mx-auto h-auto w-full max-w-xs rounded-lg border-4 border-gold shadow-soft md:max-w-none md:w-[24rem]"
           />
-          <div
-            className="absolute inset-0 bg-burgundy-deep/70 md:bg-transparent md:bg-linear-to-r md:from-burgundy-deep md:via-burgundy-deep/25 md:to-transparent"
-            aria-hidden="true"
-          />
-        </div>
-        <div className="mx-auto flex min-h-[34rem] max-w-6xl flex-col justify-center px-4 py-20 sm:px-6 md:min-h-[40rem]">
-          <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">{t("home_eyebrow")}</p>
-          <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl md:text-6xl">{c("home_welcome_title").text}</h1>
-          <div className="mt-6 h-px w-28 bg-gold" aria-hidden="true" />
-          <p className="mt-6 max-w-xl text-lg text-primary-foreground/90 sm:text-xl">{c("home_welcome_text").text}</p>
-          <div className="mt-8 flex flex-wrap gap-3">
-            <Button asChild size="lg" className="bg-gold text-accent-foreground hover:bg-gold/90">
-              <Link to="/services">{t("home_cta_services")}</Link>
-            </Button>
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-primary-foreground/60 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-            >
-              <Link to="/membership">{t("home_cta_member")}</Link>
-            </Button>
-          </div>
         </div>
       </section>
 
@@ -93,7 +113,14 @@ function Index() {
           </Button>
         </div>
         <div className="aspect-[4/3] overflow-hidden rounded-lg border-4 border-card shadow-soft outline outline-1 outline-gold">
-          <img src={crossImage.url} alt="" loading="lazy" width={1200} height={900} className="size-full object-cover" />
+          <img
+            src={crossImage.url}
+            alt=""
+            loading="lazy"
+            width={1200}
+            height={900}
+            className="size-full object-cover"
+          />
         </div>
       </Section>
 
@@ -110,7 +137,9 @@ function Index() {
                   <span className="grid size-12 place-items-center rounded-full bg-primary text-gold">
                     <q.icon className="size-6" />
                   </span>
-                  <span className="mt-4 font-display text-2xl font-semibold text-primary">{q.title}</span>
+                  <span className="mt-4 font-display text-2xl font-semibold text-primary">
+                    {q.title}
+                  </span>
                   <span className="mt-1 text-[0.95rem] text-muted-foreground">{q.text}</span>
                 </Link>
               </li>
@@ -126,10 +155,17 @@ function Index() {
         ) : (
           <ul className="mx-auto grid max-w-4xl gap-4">
             {announcements.slice(0, 4).map((a) => (
-              <li key={a.id} className="rounded-lg border border-border border-l-4 border-l-gold bg-card p-5 shadow-soft">
-                <p className="text-sm font-medium text-gold-deep">{formatShortDate(a.published_at, lang)}</p>
+              <li
+                key={a.id}
+                className="rounded-lg border border-border border-l-4 border-l-gold bg-card p-5 shadow-soft"
+              >
+                <p className="text-sm font-medium text-gold-deep">
+                  {formatShortDate(a.published_at, lang)}
+                </p>
                 <h3 className="mt-1 text-2xl text-primary">{a.title}</h3>
-                {a.body && <p className="mt-2 whitespace-pre-line text-muted-foreground">{a.body}</p>}
+                {a.body && (
+                  <p className="mt-2 whitespace-pre-line text-muted-foreground">{a.body}</p>
+                )}
               </li>
             ))}
           </ul>
