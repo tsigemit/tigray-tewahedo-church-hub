@@ -52,7 +52,7 @@ function Index() {
 
   return (
     <>
-      <section className="relative isolate overflow-hidden bg-burgundy-deep text-primary-foreground">
+      <section className="relative isolate flex flex-col overflow-hidden bg-burgundy-deep text-primary-foreground lg:flex-row">
         <img
           src={interiorImage.url}
           alt=""
@@ -61,44 +61,39 @@ function Index() {
           height={934}
           className="absolute inset-0 -z-20 size-full object-cover"
         />
-        <div
-          className="absolute inset-0 -z-10 bg-burgundy-deep/75 md:bg-transparent md:bg-linear-to-r md:from-burgundy-deep/95 md:via-burgundy-deep/75 md:to-burgundy-deep/35"
-          aria-hidden="true"
-        />
-        <div className="mx-auto grid min-h-[34rem] max-w-6xl items-center gap-10 px-4 py-16 sm:px-6 md:min-h-[40rem] md:max-w-none md:grid-cols-[minmax(0,1fr)_auto] md:py-14 md:pl-[max(1.5rem,calc((100vw_-_72rem)_/_2_+_1.5rem))]">
-          <div>
-            <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
-              {t("home_eyebrow")}
-            </p>
-            <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl md:text-6xl">
-              {c("home_welcome_title").text}
-            </h1>
-            <div className="mt-6 h-px w-28 bg-gold" aria-hidden="true" />
-            <p className="mt-6 max-w-xl text-lg text-primary-foreground/90 sm:text-xl">
-              {c("home_welcome_text").text}
-            </p>
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button asChild size="lg" className="bg-gold text-accent-foreground hover:bg-gold/90">
-                <Link to="/services">{t("home_cta_services")}</Link>
-              </Button>
-              <Button
-                asChild
-                size="lg"
-                variant="outline"
-                className="border-primary-foreground/60 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
-              >
-                <Link to="/membership">{t("home_cta_member")}</Link>
-              </Button>
-            </div>
+        <div className="absolute inset-0 -z-10 bg-burgundy-deep/75" aria-hidden="true" />
+        <div className="mx-auto flex w-full max-w-6xl flex-col justify-center px-4 pt-16 pb-10 sm:px-6 lg:order-2 lg:mx-0 lg:max-w-none lg:flex-1 lg:px-12 lg:py-14">
+          <p className="text-sm font-semibold tracking-[0.25em] text-gold uppercase">
+            {t("home_eyebrow")}
+          </p>
+          <h1 className="mt-4 max-w-2xl text-4xl sm:text-5xl md:text-6xl lg:text-5xl xl:text-6xl">
+            {c("home_welcome_title").text}
+          </h1>
+          <div className="mt-6 h-px w-28 bg-gold" aria-hidden="true" />
+          <p className="mt-6 max-w-xl text-lg text-primary-foreground/90 sm:text-xl">
+            {c("home_welcome_text").text}
+          </p>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button asChild size="lg" className="bg-gold text-accent-foreground hover:bg-gold/90">
+              <Link to="/services">{t("home_cta_services")}</Link>
+            </Button>
+            <Button
+              asChild
+              size="lg"
+              variant="outline"
+              className="border-primary-foreground/60 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+            >
+              <Link to="/membership">{t("home_cta_member")}</Link>
+            </Button>
           </div>
-          <img
-            src={heroImage.url}
-            alt=""
-            width={488}
-            height={626}
-            className="mx-auto h-auto w-full max-w-xs rounded-lg border-4 border-gold shadow-soft md:w-[18rem] md:max-w-none lg:w-[24rem]"
-          />
         </div>
+        <img
+          src={heroImage.url}
+          alt=""
+          width={488}
+          height={626}
+          className="mx-auto mb-16 h-auto w-[calc(100%-2rem)] max-w-xs rounded-lg border-4 border-gold shadow-soft lg:order-1 lg:mx-0 lg:mb-0 lg:w-[31.2rem] lg:max-w-none lg:shrink-0 lg:self-stretch lg:rounded-none lg:border-0 lg:border-r-4 lg:object-cover lg:shadow-none"
+        />
       </section>
 
       <Section className="grid items-center gap-10 md:grid-cols-2">
