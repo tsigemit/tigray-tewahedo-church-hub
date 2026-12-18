@@ -73,7 +73,12 @@ const eventInput = z.object({
   date: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
   time: z.string().regex(/^\d{2}:\d{2}$/).nullable(),
   location: z.string().trim().max(300),
-  image_url: z.string().url().max(2000).nullable(),
+  // A full link, or one of the site's own built-in pictures.
+  image_url: z
+    .string()
+    .max(2000)
+    .refine((v) => v.startsWith("/__l5e/assets-v1/") || z.string().url().safeParse(v).success)
+    .nullable(),
   published: z.boolean(),
 });
 

@@ -2,6 +2,7 @@ import { CalendarDays, MapPin } from "lucide-react";
 
 import gathering from "@/assets/church-gathering.jpg.asset.json";
 import { useI18n, formatEventDate, type DictKey } from "@/lib/i18n";
+import { imageCredit } from "@/lib/image-credits";
 
 export type SiteEvent = {
   id: string;
@@ -20,9 +21,10 @@ export function categoryKey(category: string): DictKey {
 
 export function EventCard({ event }: { event: SiteEvent }) {
   const { t, lang } = useI18n();
+  const credit = imageCredit(event.image_url);
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-lg border border-border bg-card shadow-soft">
-      <div className="aspect-[16/10] bg-muted">
+      <div className="relative aspect-[16/10] bg-muted">
         <img
           src={event.image_url ?? gathering.url}
           alt=""
@@ -31,6 +33,16 @@ export function EventCard({ event }: { event: SiteEvent }) {
           height={750}
           className="size-full object-cover"
         />
+        {credit && (
+          <a
+            href={credit.href}
+            target="_blank"
+            rel="noreferrer"
+            className="absolute right-0 bottom-0 rounded-tl-sm bg-burgundy-deep/75 px-1.5 py-0.5 text-[0.65rem] leading-tight text-primary-foreground/90 hover:underline"
+          >
+            {credit.text}
+          </a>
+        )}
       </div>
       <div className="flex flex-1 flex-col p-5">
         <p className="text-xs font-semibold tracking-wider text-gold-deep uppercase">{t(categoryKey(event.category))}</p>
