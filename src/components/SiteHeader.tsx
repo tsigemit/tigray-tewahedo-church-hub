@@ -29,9 +29,9 @@ function LanguageSelect() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
-        <Button variant="outline" size="sm" className="min-h-10 gap-2" aria-label={t("language")}>
+        <Button variant="outline" size="sm" className="min-h-10 gap-2 px-2.5 min-[400px]:px-3" aria-label={t("language")}>
           <Globe className="size-4" />
-          <span>{LANG_LABELS[lang]}</span>
+          <span className="max-[359px]:hidden">{LANG_LABELS[lang]}</span>
         </Button>
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end">
@@ -54,11 +54,11 @@ export function SiteHeader() {
     <header className="sticky top-0 z-40 border-b border-border bg-background/95 backdrop-blur-sm">
       <div className="h-1 bg-linear-to-r from-primary via-gold to-primary" aria-hidden="true" />
       <div className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 sm:px-6">
-        <Link to="/" className="flex min-w-0 items-center gap-3">
-          <span className="grid size-11 shrink-0 place-items-center rounded-md bg-primary text-gold">
-            <CrossMark className="size-8" />
+        <Link to="/" className="flex min-w-0 items-center gap-2 min-[400px]:gap-3">
+          <span className="grid size-9 shrink-0 place-items-center rounded-md bg-primary text-gold min-[400px]:size-11">
+            <CrossMark className="size-6 min-[400px]:size-8" />
           </span>
-          <span className="min-w-0 font-display text-lg leading-tight font-semibold text-primary sm:text-xl">
+          <span className="min-w-0 font-display text-[0.95rem] leading-tight min-[400px]:text-lg font-semibold text-primary sm:text-xl">
             {t("brand")}
           </span>
         </Link>
