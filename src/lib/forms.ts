@@ -31,7 +31,6 @@ export const membershipSchema = z.object({
   email,
   date_of_birth: dateOfBirth,
   phone: z.string().trim().min(5).max(40),
-  application: z.string().trim().min(10).max(3000),
   website: trap,
 });
 

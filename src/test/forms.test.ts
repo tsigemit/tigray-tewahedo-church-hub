@@ -5,9 +5,9 @@ import { resolveContent } from "@/lib/content";
 import { contactSchema, membershipSchema, volunteerSchema } from "@/lib/forms";
 
 describe("membership application", () => {
-  const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", date_of_birth: "1990-05-14", application: "I would like to join the church." };
+  const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", date_of_birth: "1990-05-14" };
 
-  it("accepts full name, email, phone and application", () => {
+  it("accepts full name, email, phone and date of birth with no written application", () => {
     expect(membershipSchema.safeParse(valid).success).toBe(true);
   });
 

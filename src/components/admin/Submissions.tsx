@@ -119,9 +119,11 @@ export function MembershipAdmin({ rows }: { rows: AdminData["membership"] }) {
           <Detail label="Email">{r.email}</Detail>
           <Detail label="Phone">{r.phone}</Detail>
           <Detail label="Date of birth">{birthDate(r.date_of_birth)}</Detail>
-          <div className="sm:col-span-2">
-            <Detail label="Membership application">{r.application}</Detail>
-          </div>
+          {r.application && (
+            <div className="sm:col-span-2">
+              <Detail label="Membership application">{r.application}</Detail>
+            </div>
+          )}
         </ReviewCard>
       ))}
     </ul>

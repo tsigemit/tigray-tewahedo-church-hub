@@ -24,7 +24,7 @@ export const Route = createFileRoute("/membership")({
   component: MembershipPage,
 });
 
-const empty = { full_name: "", email: "", phone: "", date_of_birth: "", application: "", website: "" };
+const empty = { full_name: "", email: "", phone: "", date_of_birth: "", website: "" };
 
 function MembershipPage() {
   const { t } = useI18n();
@@ -49,7 +49,6 @@ function MembershipPage() {
         email: t("f_err_email"),
         phone: t("f_err_phone"),
         date_of_birth: t("f_err_dob"),
-        application: t("f_err_text"),
       };
       const next: Record<string, string> = {};
       for (const issue of parsed.error.issues) {
@@ -86,7 +85,6 @@ function MembershipPage() {
             <div className="sm:max-w-xs">
               <Field label={t("f_dob")} value={form.date_of_birth} onChange={set("date_of_birth")} error={errors["date_of_birth"]} required type="date" autoComplete="bday" />
             </div>
-            <Field label={t("f_application")} hint={t("f_application_hint")} value={form.application} onChange={set("application")} error={errors["application"]} required long />
             <Trap value={form.website} onChange={set("website")} />
             <FormError show={mutation.isError || mutation.data?.ok === false} />
             <Button type="submit" size="lg" disabled={mutation.isPending}>
