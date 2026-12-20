@@ -5,9 +5,11 @@ import { DICTS, LANGS, type DictKey, type Lang } from "./dictionaries";
 export { LANGS, LANG_LABELS, type DictKey, type Lang } from "./dictionaries";
 
 export const LANG_COOKIE = "site_lang";
+// Shown to visitors who have not picked a language yet.
+export const DEFAULT_LANG: Lang = "sv";
 
 export function parseLang(value: unknown): Lang {
-  return LANGS.find((l) => l === value) ?? "en";
+  return LANGS.find((l) => l === value) ?? DEFAULT_LANG;
 }
 
 type I18n = { lang: Lang; setLang: (lang: Lang) => void; t: (key: DictKey) => string };

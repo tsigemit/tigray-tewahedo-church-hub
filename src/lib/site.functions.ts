@@ -1,5 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
+import { DEFAULT_LANG } from "./i18n";
 import { fetchSiteData } from "./site.server";
 
 export const getSiteData = createServerFn({ method: "GET" }).handler(async () => fetchSiteData());
@@ -11,7 +12,7 @@ export const getBoot = createServerFn({ method: "GET" }).handler(async () => {
   setResponseHeader("Cache-Control", "private, no-store");
   const request = getRequest();
   const cookie = request?.headers.get("cookie") ?? "";
-  const lang = /(?:^|;\s*)site_lang=(en|ti|sv)(?:;|$)/.exec(cookie)?.[1] ?? "en";
+  const lang = /(?:^|;\s*)site_lang=(en|ti|sv)(?:;|$)/.exec(cookie)?.[1] ?? DEFAULT_LANG;
   const session = request
     ? await lovable.auth.getClientSession({ request }).catch((error: unknown) => {
         console.error("Failed to load the session", error);

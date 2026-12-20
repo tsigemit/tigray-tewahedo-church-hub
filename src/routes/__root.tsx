@@ -18,7 +18,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { Toaster } from "@/components/ui/sonner";
 import { lovable } from "@/integrations/lovable-client";
-import { LanguageProvider, parseLang } from "@/lib/i18n";
+import { DEFAULT_LANG, LanguageProvider, parseLang } from "@/lib/i18n";
 import { getBoot, getSiteData } from "@/lib/site.functions";
 
 function NotFoundComponent() {
@@ -116,7 +116,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   beforeLoad: async () => {
     const boot = await getBoot().catch((error: unknown) => {
       console.error("Failed to load the session", error);
-      return { session: null, lang: "en" };
+      return { session: null, lang: DEFAULT_LANG };
     });
     return { session: boot.session, lang: parseLang(boot.lang) };
   },
@@ -131,7 +131,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: ReactNode }) {
   return (
-    <html lang="en">
+    <html lang={DEFAULT_LANG}>
       <head>
         <HeadContent />
       </head>
