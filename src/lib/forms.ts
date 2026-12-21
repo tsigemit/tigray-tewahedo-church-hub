@@ -59,3 +59,54 @@ export type ContactInput = z.input<typeof contactSchema>;
 export const EVENT_CATEGORIES = ["celebration", "gathering", "community"] as const;
 export type EventCategory = (typeof EVENT_CATEGORIES)[number];
 export const SUBMISSION_STATUSES = ["pending", "approved", "declined", "handled"] as const;
+
+export const SERVICE_TYPES = ["baptism", "wedding", "funeral"] as const;
+export type ServiceType = (typeof SERVICE_TYPES)[number];
+// A request starts as "new"; only an administrator moves it on. Nothing confirms a date automatically.
+export const SERVICE_REQUEST_STATUSES = ["new", "under_review", "contacted", "confirmed", "completed", "cancelled"] as const;
+export type ServiceRequestStatus = (typeof SERVICE_REQUEST_STATUSES)[number];
+
+const DAY = 24 * 60 * 60 * 1000;
+// A real calendar date that has not passed (one day of slack for time zones), at most five years ahead.
+const preferredDate = z
+  .string()
+  .regex(/^\d{4}-\d{2}-\d{2}$/)
+  .refine((v) => {
+    const d = new Date(`${v}T00:00:00Z`);
+    if (Number.isNaN(d.getTime()) || d.toISOString().slice(0, 10) !== v) return false;
+    return d.getTime() >= Date.now() - 2 * DAY && d.getTime() <= Date.now() + 5 * 366 * DAY;
+  });
+const optionalEmail = z
+  .string()
+  .trim()
+  .max(255)
+  .refine((v) => v === "" || z.string().email().safeParse(v).success)
+  .default("");
+
+const requestBase = {
+  requested_date: preferredDate,
+  phone: z.string().trim().min(5).max(40),
+  email: optionalEmail,
+  additional_info: z.string().trim().max(2000).default(""),
+  website: trap,
+};
+
+export const serviceRequestSchema = z.discriminatedUnion("service_type", [
+  z.object({
+    service_type: z.literal("baptism"),
+    child_first_name: z.string().trim().min(1).max(120),
+    child_last_name: z.string().trim().min(1).max(120),
+    father_name: name,
+    mother_name: name,
+    ...requestBase,
+  }),
+  z.object({ service_type: z.literal("wedding"), groom_name: name, bride_name: name, ...requestBase }),
+  z.object({
+    service_type: z.literal("funeral"),
+    requester_name: name,
+    deceased_name: name,
+    funeral_location: z.string().trim().min(2).max(300),
+    ...requestBase,
+  }),
+]);
+export type ServiceRequestInput = z.input<typeof serviceRequestSchema>;

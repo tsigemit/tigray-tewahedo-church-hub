@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { adminEmailSchema, canRemoveAdmin } from "@/lib/admins";
 import { resolveContent } from "@/lib/content";
-import { contactSchema, membershipSchema, volunteerSchema } from "@/lib/forms";
+import { contactSchema, membershipSchema, SERVICE_REQUEST_STATUSES, serviceRequestSchema, volunteerSchema } from "@/lib/forms";
 
 describe("membership application", () => {
   const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", date_of_birth: "1990-05-14" };
@@ -58,5 +58,42 @@ describe("unverified church information", () => {
     expect(resolveContent([], "about_mission", "en").isPlaceholder).toBe(true);
     const rows = [{ key: "about_mission", value_en: "Our mission.", value_ti: "", value_sv: "" }];
     expect(resolveContent(rows, "about_mission", "sv")).toEqual({ text: "Our mission.", isPlaceholder: false });
+  });
+});
+
+describe("church service requests", () => {
+  const soon = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString().slice(0, 10);
+  const baptism = { service_type: "baptism", child_first_name: "Test", child_last_name: "Child", requested_date: soon, father_name: "Test Father", mother_name: "Test Mother", phone: "0701234567" };
+  const wedding = { service_type: "wedding", groom_name: "Test Groom", bride_name: "Test Bride", requested_date: soon, phone: "0701234567" };
+  const funeral = { service_type: "funeral", requester_name: "Test Person", deceased_name: "Test Deceased", requested_date: soon, funeral_location: "Test cemetery", phone: "0701234567" };
+
+  it("accepts each service with its required fields and no email or additional information", () => {
+    for (const r of [baptism, wedding, funeral]) expect(serviceRequestSchema.safeParse(r).success).toBe(true);
+  });
+
+  it("requires every required field of each service", () => {
+    for (const r of [baptism, wedding, funeral]) {
+      for (const key of Object.keys(r)) {
+        expect(serviceRequestSchema.safeParse({ ...r, [key]: "" }).success, key).toBe(false);
+      }
+    }
+  });
+
+  it("accepts a valid email but rejects a malformed one", () => {
+    expect(serviceRequestSchema.safeParse({ ...wedding, email: "test@example.com" }).success).toBe(true);
+    expect(serviceRequestSchema.safeParse({ ...wedding, email: "not-an-email" }).success).toBe(false);
+  });
+
+  it("rejects a preferred date that has passed or is not a real date", () => {
+    expect(serviceRequestSchema.safeParse({ ...funeral, requested_date: "2020-01-01" }).success).toBe(false);
+    expect(serviceRequestSchema.safeParse({ ...funeral, requested_date: "2999-02-31" }).success).toBe(false);
+  });
+
+  it("offers only baptism, wedding and funeral", () => {
+    expect(serviceRequestSchema.safeParse({ ...wedding, service_type: "blessing" }).success).toBe(false);
+  });
+
+  it("has the six statuses in order, starting at new", () => {
+    expect(SERVICE_REQUEST_STATUSES).toEqual(["new", "under_review", "contacted", "confirmed", "completed", "cancelled"]);
   });
 });

@@ -6,7 +6,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertAdmin, check, isAdmin } from "./admin.server";
 import { canManageAdmins } from "./admins.server";
 import { CONTENT_KEYS } from "./content";
-import { EVENT_CATEGORIES, SUBMISSION_STATUSES } from "./forms";
+import { EVENT_CATEGORIES, SERVICE_REQUEST_STATUSES, SUBMISSION_STATUSES } from "./forms";
 
 // Every function here checks the administrator role itself; the page guard only shapes the screen.
 
@@ -22,7 +22,7 @@ export const getAdminData = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     await assertAdmin(context);
     const db = context.supabase;
-    const [announcements, events, schedules, content, membership, volunteer, contact] = await Promise.all([
+    const [announcements, events, schedules, content, membership, volunteer, contact, requests] = await Promise.all([
       db.from("announcements").select("*").order("published_at", { ascending: false }).order("id").limit(500),
       db.from("events").select("*").order("starts_at", { ascending: false }).order("id").limit(500),
       db.from("service_schedules").select("*").order("sort_order").order("id").limit(500),
@@ -30,6 +30,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       db.from("membership_applications").select("*").order("created_at", { ascending: false }).order("id").limit(500),
       db.from("volunteer_applications").select("*").order("created_at", { ascending: false }).order("id").limit(500),
       db.from("contact_messages").select("*").order("created_at", { ascending: false }).order("id").limit(500),
+      db.from("service_requests").select("*").order("created_at", { ascending: false }).order("id").limit(500),
     ]);
     return {
       announcements: check(announcements) ?? [],
@@ -39,6 +40,7 @@ export const getAdminData = createServerFn({ method: "GET" })
       membership: check(membership) ?? [],
       volunteer: check(volunteer) ?? [],
       contact: check(contact) ?? [],
+      requests: check(requests) ?? [],
     };
   });
 
@@ -138,6 +140,7 @@ const TABLES = [
   "membership_applications",
   "volunteer_applications",
   "contact_messages",
+  "service_requests",
 ] as const;
 
 export const deleteRow = createServerFn({ method: "POST" })
@@ -164,6 +167,26 @@ export const reviewSubmission = createServerFn({ method: "POST" })
     check(
       await context.supabase
         .from(data.table)
+        .update({ status: data.status, admin_notes: data.admin_notes, updated_at: new Date().toISOString() })
+        .eq("id", data.id),
+    );
+    return { ok: true };
+  });
+
+const requestReviewInput = z.object({
+  id,
+  status: z.enum(SERVICE_REQUEST_STATUSES),
+  admin_notes: z.string().trim().max(2000),
+});
+
+export const reviewServiceRequest = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator((d) => requestReviewInput.parse(d))
+  .handler(async ({ data, context }) => {
+    await assertAdmin(context);
+    check(
+      await context.supabase
+        .from("service_requests")
         .update({ status: data.status, admin_notes: data.admin_notes, updated_at: new Date().toISOString() })
         .eq("id", data.id),
     );

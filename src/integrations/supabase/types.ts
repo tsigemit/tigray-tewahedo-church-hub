@@ -193,6 +193,73 @@ export type Database = {
         }
         Relationships: []
       }
+      service_requests: {
+        Row: {
+          additional_info: string
+          admin_notes: string
+          bride_name: string
+          child_first_name: string
+          child_last_name: string
+          created_at: string
+          deceased_name: string
+          email: string
+          father_name: string
+          funeral_location: string
+          groom_name: string
+          id: string
+          mother_name: string
+          phone: string
+          requested_date: string
+          requester_name: string
+          service_type: string
+          status: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          additional_info?: string
+          admin_notes?: string
+          bride_name?: string
+          child_first_name?: string
+          child_last_name?: string
+          created_at?: string
+          deceased_name?: string
+          email?: string
+          father_name?: string
+          funeral_location?: string
+          groom_name?: string
+          id?: string
+          mother_name?: string
+          phone: string
+          requested_date: string
+          requester_name?: string
+          service_type: string
+          status?: string
+          updated_at?: string
+        }
+        Update: {
+          additional_info?: string
+          admin_notes?: string
+          bride_name?: string
+          child_first_name?: string
+          child_last_name?: string
+          created_at?: string
+          deceased_name?: string
+          email?: string
+          father_name?: string
+          funeral_location?: string
+          groom_name?: string
+          id?: string
+          mother_name?: string
+          phone?: string
+          requested_date?: string
+          requester_name?: string
+          service_type?: string
+          status?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       service_schedules: {
         Row: {
           created_at: string

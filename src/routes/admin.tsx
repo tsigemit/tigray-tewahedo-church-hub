@@ -7,6 +7,7 @@ import { z } from "zod";
 
 import { AdminsAdmin } from "@/components/admin/Admins";
 import { AnnouncementsAdmin, EventsAdmin, SchedulesAdmin, WebsiteTextAdmin } from "@/components/admin/ContentEditors";
+import { ServiceRequestsAdmin } from "@/components/admin/ServiceRequests";
 import { ADMIN_DATA_KEY } from "@/components/admin/shared";
 import { MembershipAdmin, MessagesAdmin, VolunteerAdmin } from "@/components/admin/Submissions";
 import { CrossMark } from "@/components/CrossMark";
@@ -23,6 +24,7 @@ const TABS = [
   { id: "schedule", label: "Service schedule" },
   { id: "membership", label: "Membership applications" },
   { id: "volunteers", label: "Volunteer applications" },
+  { id: "requests", label: "Service requests" },
   { id: "messages", label: "Messages" },
   { id: "text", label: "Website text" },
   { id: "admins", label: "Administrators" },
@@ -202,6 +204,7 @@ function Dashboard({ canManageAdmins }: { canManageAdmins: boolean }) {
   const waiting: Partial<Record<TabId, number>> = {
     membership: data.membership.filter((r) => r.status === "pending").length,
     volunteers: data.volunteer.filter((r) => r.status === "pending").length,
+    requests: data.requests.filter((r) => r.status === "new").length,
     messages: data.contact.filter((r) => r.status === "pending").length,
   };
 
@@ -233,6 +236,7 @@ function Dashboard({ canManageAdmins }: { canManageAdmins: boolean }) {
         {tab === "schedule" && <SchedulesAdmin rows={data.schedules} />}
         {tab === "membership" && <MembershipAdmin rows={data.membership} />}
         {tab === "volunteers" && <VolunteerAdmin rows={data.volunteer} />}
+        {tab === "requests" && <ServiceRequestsAdmin rows={data.requests} />}
         {tab === "messages" && <MessagesAdmin rows={data.contact} />}
         {tab === "text" && <WebsiteTextAdmin rows={data.content} />}
         {tab === "admins" && <AdminsAdmin />}

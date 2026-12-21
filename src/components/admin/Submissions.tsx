@@ -25,7 +25,7 @@ function birthDate(value: string | null) {
   return new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(`${value}T00:00:00Z`));
 }
 
-function Detail({ label, children }: { label: string; children: ReactNode }) {
+export function Detail({ label, children }: { label: string; children: ReactNode }) {
   return (
     <div className="min-w-0">
       <dt className="text-sm font-semibold text-muted-foreground">{label}</dt>
@@ -106,7 +106,7 @@ function ReviewCard({
 const APPLICATION_OPTIONS = ["pending", "approved", "declined"] as const;
 const MESSAGE_OPTIONS = ["pending", "handled"] as const;
 
-function Empty({ children }: { children: ReactNode }) {
+export function Empty({ children }: { children: ReactNode }) {
   return <p className="rounded-lg border border-dashed border-border p-8 text-center text-muted-foreground">{children}</p>;
 }
 
