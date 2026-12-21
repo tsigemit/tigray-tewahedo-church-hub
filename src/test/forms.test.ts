@@ -55,8 +55,8 @@ describe("managing administrators", () => {
 
 describe("unverified church information", () => {
   it("is marked as a placeholder until an administrator writes it", () => {
-    expect(resolveContent([], "about_history", "en").isPlaceholder).toBe(true);
-    const rows = [{ key: "about_history", value_en: "Our history.", value_ti: "", value_sv: "" }];
-    expect(resolveContent(rows, "about_history", "sv")).toEqual({ text: "Our history.", isPlaceholder: false });
+    expect(resolveContent([], "about_mission", "en").isPlaceholder).toBe(true);
+    const rows = [{ key: "about_mission", value_en: "Our mission.", value_ti: "", value_sv: "" }];
+    expect(resolveContent(rows, "about_mission", "sv")).toEqual({ text: "Our mission.", isPlaceholder: false });
   });
 });
