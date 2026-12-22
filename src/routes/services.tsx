@@ -1,7 +1,7 @@
 import { createFileRoute } from "@tanstack/react-router";
 
 import { ServiceRequest } from "@/components/ServiceRequest";
-import { ContentText, InfoCard, PageHero, Section, SectionHeading } from "@/components/site";
+import { PageHero, Section, SectionHeading } from "@/components/site";
 import { useI18n } from "@/lib/i18n";
 import { useSite } from "@/lib/use-site";
 
@@ -9,9 +9,9 @@ export const Route = createFileRoute("/services")({
   head: () => ({
     meta: [
       { title: "Church Services – Tigray Orthodox Tewahdo Church" },
-      { name: "description", content: "Divine Liturgy, prayer services, the service schedule, and requests for baptism, wedding and funeral services." },
+      { name: "description", content: "The service schedule, and requests for baptism, wedding and funeral services." },
       { property: "og:title", content: "Church Services – Tigray Orthodox Tewahdo Church" },
-      { property: "og:description", content: "Divine Liturgy, prayer services, the service schedule, and requests for baptism, wedding and funeral services." },
+      { property: "og:description", content: "The service schedule, and requests for baptism, wedding and funeral services." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -77,25 +77,6 @@ function ServicesPage() {
       <div className="border-t border-border bg-secondary/60">
         <Section>
           <ServiceRequest />
-        </Section>
-      </div>
-      <div className="border-t border-border">
-        <Section className="grid gap-6 md:grid-cols-2">
-          <InfoCard title={t("services_liturgy")}>
-            <ContentText k="services_liturgy" />
-          </InfoCard>
-          <InfoCard title={t("services_prayer")}>
-            <ContentText k="services_prayer" />
-          </InfoCard>
-          <InfoCard title={t("services_communion")}>
-            <ContentText k="services_communion" />
-          </InfoCard>
-          <InfoCard title={t("services_education")}>
-            <ContentText k="services_education" />
-          </InfoCard>
-          <InfoCard title={t("services_fasting")} className="md:col-span-2">
-            <ContentText k="services_fasting" />
-          </InfoCard>
         </Section>
       </div>
     </>
