@@ -145,11 +145,12 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient, session, lang } = Route.useRouteContext();
+  const site = Route.useLoaderData();
 
   return (
     <QueryClientProvider client={queryClient}>
       <AuthSessionProvider client={lovable.auth} session={session}>
-        <LanguageProvider initial={lang}>
+        <LanguageProvider initial={lang} overrides={site.content}>
           <div className="flex min-h-screen flex-col">
             <SiteHeader />
             <main className="flex-1">

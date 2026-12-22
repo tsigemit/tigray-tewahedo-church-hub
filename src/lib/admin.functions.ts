@@ -6,6 +6,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { assertAdmin, check, isAdmin } from "./admin.server";
 import { canManageAdmins } from "./admins.server";
 import { CONTENT_KEYS } from "./content";
+import { FORM_TEXT_KEYS, formTextStorageKey } from "./form-texts";
 import { EVENT_CATEGORIES, SERVICE_REQUEST_STATUSES, SUBMISSION_STATUSES } from "./forms";
 
 // Every function here checks the administrator role itself; the page guard only shapes the screen.
@@ -193,7 +194,7 @@ export const reviewServiceRequest = createServerFn({ method: "POST" })
     return { ok: true };
   });
 
-const keys = CONTENT_KEYS.map((c) => c.key) as [string, ...string[]];
+const keys = [...CONTENT_KEYS.map((c) => c.key), ...FORM_TEXT_KEYS.map(formTextStorageKey)] as [string, ...string[]];
 const contentInput = z.object({
   key: z.enum(keys),
   value_en: z.string().trim().max(8000),

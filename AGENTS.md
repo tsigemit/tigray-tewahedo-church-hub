@@ -33,6 +33,7 @@ use the editor.
 
 - Public site data (editable text, announcements, events, schedule) is loaded once by the root route loader and read with `useSite()` / `useContent()` from `src/lib/use-site.ts`; after an admin change call `router.invalidate()`. Why: header, footer and every page share it and it must be server-rendered.
 - Editable text blocks are listed in `src/lib/content.ts`; their defaults are the `c_<key>` entries in `src/lib/i18n/dictionaries.ts`, and the database stores only overrides. Why: new blocks need no migration and unverified church facts stay marked as placeholders.
+- Wording that administrators may change is listed in `src/lib/form-texts.ts` and stored in `site_content` under `t_<dictionary key>`; `t()` applies those overrides per language. Why: wording fixes need no code change, and an empty language keeps its built-in text.
 - All visitor-facing text goes through `useI18n().t()` with entries in all three dictionaries (en, ti, sv). The admin area is English only.
 - Event times are stored as wall-clock values in UTC and always formatted with `timeZone: "UTC"`. Why: avoids server/browser time-zone drift.
 - Visitor forms insert through server functions in `src/lib/forms.functions.ts` with the service-role client; the submission tables have no visitor access. Admin server functions each call `assertAdmin`.

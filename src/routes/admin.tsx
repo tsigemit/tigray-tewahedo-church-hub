@@ -6,6 +6,7 @@ import { useState } from "react";
 import { z } from "zod";
 
 import { AdminsAdmin } from "@/components/admin/Admins";
+import { FormTextAdmin } from "@/components/admin/FormTexts";
 import { AnnouncementsAdmin, EventsAdmin, SchedulesAdmin, WebsiteTextAdmin } from "@/components/admin/ContentEditors";
 import { ServiceRequestsAdmin } from "@/components/admin/ServiceRequests";
 import { ADMIN_DATA_KEY } from "@/components/admin/shared";
@@ -27,6 +28,7 @@ const TABS = [
   { id: "requests", label: "Service requests" },
   { id: "messages", label: "Messages" },
   { id: "text", label: "Website text" },
+  { id: "formtext", label: "Service form text" },
   { id: "admins", label: "Administrators" },
 ] as const;
 type TabId = (typeof TABS)[number]["id"];
@@ -239,6 +241,7 @@ function Dashboard({ canManageAdmins }: { canManageAdmins: boolean }) {
         {tab === "requests" && <ServiceRequestsAdmin rows={data.requests} />}
         {tab === "messages" && <MessagesAdmin rows={data.contact} />}
         {tab === "text" && <WebsiteTextAdmin rows={data.content} />}
+        {tab === "formtext" && <FormTextAdmin rows={data.content} />}
         {tab === "admins" && <AdminsAdmin />}
       </div>
     </div>

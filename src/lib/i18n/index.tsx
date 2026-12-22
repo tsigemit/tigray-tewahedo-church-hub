@@ -1,6 +1,16 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from "react";
 
-import { DICTS, LANGS, type DictKey, type Lang } from "./dictionaries";
+import type { ContentRow } from "../content";
+import { resolveText } from "../form-texts";
+import { LANGS, type DictKey, type Lang } from "./dictionaries";
 
 export { LANGS, LANG_LABELS, type DictKey, type Lang } from "./dictionaries";
 
@@ -16,7 +26,16 @@ type I18n = { lang: Lang; setLang: (lang: Lang) => void; t: (key: DictKey) => st
 
 const I18nContext = createContext<I18n | null>(null);
 
-export function LanguageProvider({ initial, children }: { initial: Lang; children: ReactNode }) {
+// `overrides` are the site_content rows; they carry the wording administrators changed.
+export function LanguageProvider({
+  initial,
+  overrides,
+  children,
+}: {
+  initial: Lang;
+  overrides: readonly ContentRow[];
+  children: ReactNode;
+}) {
   const [lang, setLangState] = useState<Lang>(initial);
 
   useEffect(() => {
@@ -29,8 +48,8 @@ export function LanguageProvider({ initial, children }: { initial: Lang; childre
   }, []);
 
   const value = useMemo<I18n>(
-    () => ({ lang, setLang, t: (key) => DICTS[lang][key] ?? DICTS.en[key] }),
-    [lang, setLang],
+    () => ({ lang, setLang, t: (key) => resolveText(overrides, key, lang) }),
+    [lang, setLang, overrides],
   );
   return <I18nContext.Provider value={value}>{children}</I18nContext.Provider>;
 }

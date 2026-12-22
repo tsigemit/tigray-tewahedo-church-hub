@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 
 import { adminEmailSchema, canRemoveAdmin } from "@/lib/admins";
 import { resolveContent } from "@/lib/content";
+import { resolveText } from "@/lib/form-texts";
 import { contactSchema, membershipSchema, SERVICE_REQUEST_STATUSES, serviceRequestSchema, volunteerSchema } from "@/lib/forms";
 
 describe("membership application", () => {
@@ -95,5 +96,18 @@ describe("church service requests", () => {
 
   it("has the six statuses in order, starting at new", () => {
     expect(SERVICE_REQUEST_STATUSES).toEqual(["new", "under_review", "contacted", "confirmed", "completed", "cancelled"]);
+  });
+});
+
+describe("service form wording changed by an administrator", () => {
+  const rows = [{ key: "t_req_title", value_en: "Ask for a service", value_ti: "ሓድሽ ኣርእስቲ", value_sv: "" }];
+
+  it("shows the administrator's Tigrinya wording in Tigrinya", () => {
+    expect(resolveText(rows, "req_title", "ti")).toBe("ሓድሽ ኣርእስቲ");
+  });
+
+  it("keeps the built-in wording of a language that was left empty, and of texts that were not changed", () => {
+    expect(resolveText(rows, "req_title", "sv")).toBe("Begär en kyrklig tjänst");
+    expect(resolveText(rows, "req_submit", "en")).toBe("Send request");
   });
 });
