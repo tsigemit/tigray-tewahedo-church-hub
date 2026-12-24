@@ -56,7 +56,7 @@ export const FORM_TEXT_GROUPS = [
     ],
   },
   {
-    title: "Shared with the membership, volunteer and contact forms",
+    title: "Shared with the membership and contact forms",
     keys: [
       "f_email",
       "f_required",

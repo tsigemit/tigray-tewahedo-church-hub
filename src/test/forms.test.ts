@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { adminEmailSchema, canRemoveAdmin } from "@/lib/admins";
 import { resolveContent } from "@/lib/content";
 import { resolveText } from "@/lib/form-texts";
-import { contactSchema, membershipSchema, SERVICE_REQUEST_STATUSES, serviceRequestSchema, volunteerSchema } from "@/lib/forms";
+import { contactSchema, membershipSchema, SERVICE_REQUEST_STATUSES, serviceRequestSchema } from "@/lib/forms";
 
 describe("membership application", () => {
   const valid = { full_name: "Test Person", email: "test@example.com", phone: "0701234567", date_of_birth: "1990-05-14" };
@@ -22,16 +22,6 @@ describe("membership application", () => {
     expect(membershipSchema.safeParse({ ...valid, full_name: "" }).success).toBe(false);
     expect(membershipSchema.safeParse({ ...valid, email: "not-an-email" }).success).toBe(false);
     expect(membershipSchema.safeParse({ ...valid, phone: "" }).success).toBe(false);
-  });
-});
-
-describe("volunteer application", () => {
-  const valid = { full_name: "Test Person", email: "test@example.com", interests: ["choir"], availability: "Sunday mornings" };
-
-  it("requires at least one known area of interest", () => {
-    expect(volunteerSchema.safeParse(valid).success).toBe(true);
-    expect(volunteerSchema.safeParse({ ...valid, interests: [] }).success).toBe(false);
-    expect(volunteerSchema.safeParse({ ...valid, interests: ["unknown"] }).success).toBe(false);
   });
 });
 

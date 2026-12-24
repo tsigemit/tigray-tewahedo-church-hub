@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowRight, BookOpen, HandHeart, Mail, Users } from "lucide-react";
+import { ArrowRight, BookOpen, Mail, Users } from "lucide-react";
 
 import interiorImage from "@/assets/church-interior.jpg.asset.json";
 import crossImage from "@/assets/processional-cross.jpg.asset.json";
@@ -41,12 +41,6 @@ function Index() {
   const quick = [
     { to: "/services", icon: BookOpen, title: t("nav_services"), text: t("home_quick_services") },
     { to: "/membership", icon: Users, title: t("nav_membership"), text: t("home_quick_member") },
-    {
-      to: "/volunteer",
-      icon: HandHeart,
-      title: t("nav_volunteer"),
-      text: t("home_quick_volunteer"),
-    },
     { to: "/contact", icon: Mail, title: t("nav_contact"), text: t("home_quick_contact") },
   ] as const;
 
@@ -122,7 +116,7 @@ function Index() {
       <div className="border-y border-border bg-secondary/60">
         <Section>
           <SectionHeading>{t("home_quick_title")}</SectionHeading>
-          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <ul className="grid gap-4 sm:grid-cols-3">
             {quick.map((q) => (
               <li key={q.to}>
                 <Link

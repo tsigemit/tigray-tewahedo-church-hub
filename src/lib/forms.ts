@@ -1,17 +1,5 @@
 import { z } from "zod";
 
-export const VOLUNTEER_INTERESTS = [
-  "liturgy",
-  "choir",
-  "teaching",
-  "youth",
-  "hospitality",
-  "cleaning",
-  "events",
-  "charity",
-  "admin",
-] as const;
-
 const name = z.string().trim().min(2).max(120);
 const email = z.string().trim().max(255).email();
 // "website" is a hidden trap field a person leaves empty.
@@ -34,16 +22,6 @@ export const membershipSchema = z.object({
   website: trap,
 });
 
-export const volunteerSchema = z.object({
-  full_name: name,
-  email,
-  phone: z.string().trim().max(40).default(""),
-  interests: z.array(z.enum(VOLUNTEER_INTERESTS)).min(1).max(VOLUNTEER_INTERESTS.length),
-  availability: z.string().trim().min(2).max(500),
-  skills: z.string().trim().max(2000).default(""),
-  website: trap,
-});
-
 export const contactSchema = z.object({
   name,
   email,
@@ -53,7 +31,6 @@ export const contactSchema = z.object({
 });
 
 export type MembershipInput = z.input<typeof membershipSchema>;
-export type VolunteerInput = z.input<typeof volunteerSchema>;
 export type ContactInput = z.input<typeof contactSchema>;
 
 export const EVENT_CATEGORIES = ["celebration", "gathering", "community"] as const;

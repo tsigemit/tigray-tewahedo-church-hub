@@ -15,3 +15,18 @@ describe("App routing", () => {
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
 });
+
+// Old bookmarks must not expose the removed registration form.
+describe("Removed volunteer registration", () => {
+  it("permanently redirects old links to the home page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    const route = router.routesById["/volunteer"];
+    expect(route.options.component).toBeUndefined();
+    expect(() => route.options.beforeLoad?.({} as never)).toThrow();
+    try {
+      route.options.beforeLoad?.({} as never);
+    } catch (redirect) {
+      expect(redirect).toMatchObject({ options: { to: "/", statusCode: 301 } });
+    }
+  });
+});

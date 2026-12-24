@@ -23,13 +23,12 @@ export const getAdminData = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     await assertAdmin(context);
     const db = context.supabase;
-    const [announcements, events, schedules, content, membership, volunteer, contact, requests] = await Promise.all([
+    const [announcements, events, schedules, content, membership, contact, requests] = await Promise.all([
       db.from("announcements").select("*").order("published_at", { ascending: false }).order("id").limit(500),
       db.from("events").select("*").order("starts_at", { ascending: false }).order("id").limit(500),
       db.from("service_schedules").select("*").order("sort_order").order("id").limit(500),
       db.from("site_content").select("key, value_en, value_ti, value_sv"),
       db.from("membership_applications").select("*").order("created_at", { ascending: false }).order("id").limit(500),
-      db.from("volunteer_applications").select("*").order("created_at", { ascending: false }).order("id").limit(500),
       db.from("contact_messages").select("*").order("created_at", { ascending: false }).order("id").limit(500),
       db.from("service_requests").select("*").order("created_at", { ascending: false }).order("id").limit(500),
     ]);
@@ -39,7 +38,6 @@ export const getAdminData = createServerFn({ method: "GET" })
       schedules: check(schedules) ?? [],
       content: check(content) ?? [],
       membership: check(membership) ?? [],
-      volunteer: check(volunteer) ?? [],
       contact: check(contact) ?? [],
       requests: check(requests) ?? [],
     };
@@ -139,7 +137,6 @@ const TABLES = [
   "events",
   "service_schedules",
   "membership_applications",
-  "volunteer_applications",
   "contact_messages",
   "service_requests",
 ] as const;
@@ -154,7 +151,7 @@ export const deleteRow = createServerFn({ method: "POST" })
   });
 
 const reviewInput = z.object({
-  table: z.enum(["membership_applications", "volunteer_applications", "contact_messages"]),
+  table: z.enum(["membership_applications", "contact_messages"]),
   id,
   status: z.enum(SUBMISSION_STATUSES),
   admin_notes: z.string().trim().max(2000),

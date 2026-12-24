@@ -7,13 +7,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Textarea } from "@/components/ui/textarea";
 import { deleteRow, reviewSubmission } from "@/lib/admin.functions";
 import { SUBMISSION_STATUSES } from "@/lib/forms";
-import { DICTS } from "@/lib/i18n/dictionaries";
-import type { DictKey } from "@/lib/i18n";
 
 import { ConfirmDelete, Pill, useAdminAction, type AdminData } from "./shared";
 
 type Status = (typeof SUBMISSION_STATUSES)[number];
-type Table = "membership_applications" | "volunteer_applications" | "contact_messages";
+type Table = "membership_applications" | "contact_messages";
 const STATUS_LABEL: Record<Status, string> = { pending: "Waiting for review", approved: "Approved", declined: "Declined", handled: "Handled" };
 
 function when(iso: string) {
@@ -124,25 +122,6 @@ export function MembershipAdmin({ rows }: { rows: AdminData["membership"] }) {
               <Detail label="Membership application">{r.application}</Detail>
             </div>
           )}
-        </ReviewCard>
-      ))}
-    </ul>
-  );
-}
-
-export function VolunteerAdmin({ rows }: { rows: AdminData["volunteer"] }) {
-  if (rows.length === 0) return <Empty>No volunteer applications yet.</Empty>;
-  return (
-    <ul className="space-y-4">
-      {rows.map((r) => (
-        <ReviewCard key={r.id} table="volunteer_applications" what="this application" id={r.id} title={r.full_name} createdAt={r.created_at} status={r.status} notes={r.admin_notes} options={APPLICATION_OPTIONS}>
-          <Detail label="Email">{r.email}</Detail>
-          <Detail label="Phone">{r.phone}</Detail>
-          <Detail label="Areas of interest">{r.interests.map((i) => DICTS.en[`int_${i}` as DictKey] ?? i).join(", ")}</Detail>
-          <Detail label="Availability">{r.availability}</Detail>
-          <div className="sm:col-span-2">
-            <Detail label="Skills and experience">{r.skills}</Detail>
-          </div>
         </ReviewCard>
       ))}
     </ul>

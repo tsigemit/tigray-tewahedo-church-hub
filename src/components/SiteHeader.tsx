@@ -20,7 +20,6 @@ export const NAV = [
   { to: "/services", key: "nav_services" },
   { to: "/events", key: "nav_events" },
   { to: "/membership", key: "nav_membership" },
-  { to: "/volunteer", key: "nav_volunteer" },
   { to: "/contact", key: "nav_contact" },
 ] as const satisfies readonly { to: string; key: DictKey }[];
 

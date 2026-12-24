@@ -1,6 +1,6 @@
 import { createServerFn } from "@tanstack/react-start";
 
-import { contactSchema, membershipSchema, serviceRequestSchema, volunteerSchema } from "./forms";
+import { contactSchema, membershipSchema, serviceRequestSchema } from "./forms";
 
 async function tellOwner(subject: string, text: string, replyTo: string, key: string) {
   const { notifyOwner } = await import("@lovable.dev/email-js");
@@ -28,27 +28,6 @@ export const submitMembership = createServerFn({ method: "POST" })
       `Name: ${row.full_name}\nEmail: ${row.email}\nPhone: ${row.phone}\nDate of birth: ${row.date_of_birth}\n\nReview it in the website's administration area.`,
       row.email,
       `membership-${id}`,
-    );
-    return { ok: true };
-  });
-
-export const submitVolunteer = createServerFn({ method: "POST" })
-  .inputValidator((d) => volunteerSchema.parse(d))
-  .handler(async ({ data }) => {
-    const { website, ...row } = data;
-    const id = crypto.randomUUID();
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const { error } = await supabaseAdmin.from("volunteer_applications").insert({ id, ...row });
-    if (error) {
-      console.error("volunteer insert failed", error.message);
-      return { ok: false };
-    }
-    if (website) return { ok: true };
-    await tellOwner(
-      "New volunteer application",
-      `Name: ${row.full_name}\nEmail: ${row.email}\nPhone: ${row.phone}\nInterests: ${row.interests.join(", ")}\nAvailability: ${row.availability}\n\nSkills and experience:\n${row.skills}\n\nReview it in the website's administration area.`,
-      row.email,
-      `volunteer-${id}`,
     );
     return { ok: true };
   });
